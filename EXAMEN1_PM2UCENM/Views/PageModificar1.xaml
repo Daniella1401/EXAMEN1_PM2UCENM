@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EXAMEN1_PM2UCENM.Views.PageModificar1"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#E6DAF3">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Modificar Empleado"
+                   FontAttributes="Bold"
+                   FontSize="22"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+
+
+            <Frame Padding="0"
+                   CornerRadius="100"
+                   WidthRequest="200"
+                   HeightRequest="200"
+                   HorizontalOptions="Center"
+                   BackgroundColor="{AppThemeBinding Light='#E6E6FA', Dark='#2D2D2D'}">
+                <Image x:Name="foto"
+                       WidthRequest="200"
+                       HeightRequest="200"
+                       Aspect="AspectFill"
+                       BackgroundColor="Transparent" />
+            </Frame>
+
+
+            <Button x:Name="btnfoto"
+                    Text="Actualizar Foto"
+                    Clicked="btnfoto_Clicked"
+                    BackgroundColor="{AppThemeBinding Light='#9370DB', Dark='#4B0082'}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="45"
+                    WidthRequest="250"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,0" />
+
+
+            <Entry x:Name="id"
+                   Placeholder="ID"
+                   IsReadOnly="True"
+                   TextColor="{AppThemeBinding Light='Gray', Dark='LightGray'}"
+                   BackgroundColor="{AppThemeBinding Light='#F0F0F0', Dark='#3A3A3A'}"
+                   HeightRequest="50" />
+
+
+            <Entry x:Name="nombres"
+                   Placeholder="Nombres del Empleado"
+                   Keyboard="Text"
+                   TextColor="{AppThemeBinding Light='Navy', Dark='White'}"
+                   PlaceholderColor="{AppThemeBinding Light='#9370DB', Dark='#A9A9A9'}"
+                   BackgroundColor="{AppThemeBinding Light='White', Dark='#2D2D2D'}"
+                   HeightRequest="50" />
+
+            <Entry x:Name="apellidos"
+                   Placeholder="Apellidos del Empleado"
+                   Keyboard="Text"
+                   TextColor="{AppThemeBinding Light='Navy', Dark='White'}"
+                   PlaceholderColor="{AppThemeBinding Light='#9370DB', Dark='#A9A9A9'}"
+                   BackgroundColor="{AppThemeBinding Light='White', Dark='#2D2D2D'}"
+                   HeightRequest="50" />
+
+            <Entry x:Name="telefono"
+                   Placeholder="Teléfono del Empleado"
+                   Keyboard="Telephone"
+                   TextColor="{AppThemeBinding Light='Navy', Dark='White'}"
+                   PlaceholderColor="{AppThemeBinding Light='#9370DB', Dark='#A9A9A9'}"
+                   BackgroundColor="{AppThemeBinding Light='White', Dark='#2D2D2D'}"
+                   HeightRequest="50" />
+
+            <Entry x:Name="correo"
+                   Placeholder="Correo del Empleado"
+                   Keyboard="Email"
+                   TextColor="{AppThemeBinding Light='Navy', Dark='White'}"
+                   PlaceholderColor="{AppThemeBinding Light='#9370DB', Dark='#A9A9A9'}"
+                   BackgroundColor="{AppThemeBinding Light='White', Dark='#2D2D2D'}"
+                   HeightRequest="50" />
+
+            <Picker x:Name="puesto"
+                    Title="Seleccione el Puesto"
+                    TextColor="{AppThemeBinding Light='Navy', Dark='White'}"
+                    BackgroundColor="{AppThemeBinding Light='White', Dark='#2D2D2D'}"
+                    HeightRequest="50">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>CEO</x:String>
+                        <x:String>Gerente</x:String>
+                        <x:String>Supervisor</x:String>
+                        <x:String>Contador</x:String>
+                        <x:String>Recepcionista</x:String>
+                        <x:String>Operador</x:String>
+                        <x:String>Secretario/a</x:String>
+                        <x:String>Conserje</x:String>
+                        <x:String>Administrador</x:String>
+                        <x:String>Tecnico</x:String>
+                        <x:String>Personal de aseo</x:String>
+                        <x:String>Otro</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+
+            <Label x:Name="lblFechaIngreso"
+                   TextColor="{AppThemeBinding Light='Gray', Dark='LightGray'}"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   Margin="0,5,0,0" />
+
+
+            <Button x:Name="btnactualizar"
+                    Text="Guardar Cambios"
+                    Clicked="btnactualizar_Clicked"
+                    BackgroundColor="{AppThemeBinding Light='#228B22', Dark='#32CD32'}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    WidthRequest="250"
+                    HorizontalOptions="Center" />
+
+            <Button x:Name="btncancelar"
+                    Text="Cancelar"
+                    Clicked="btncancelar_Clicked"
+                    BackgroundColor="{AppThemeBinding Light='#808080', Dark='#A9A9A9'}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    WidthRequest="250"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EXAMEN1_PM2UCENM.Views.PageInicio"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#E6DAF3">
+
+    <VerticalStackLayout Padding="40" Spacing="25" HorizontalOptions="Center">
+
+        <Label Text="BIENVENIDOS"
+               FontSize="36"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="Black" />
+
+
+        <Label Text="Selecciona la opción que desees realizar"
+               FontSize="18"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="Black" />
+
+
+        <Frame CornerRadius="25"
+               BorderColor="#000080"
+               Padding="0"
+               WidthRequest="260"
+               HeightRequest="55"
+               HasShadow="False"
+               BackgroundColor="Transparent">
+            <Button x:Name="btnRegistrarEmpleado"
+                    Text="Registrar Empleado"
+                    Clicked="btnRegistrarEmpleado_Clicked"
+                    BackgroundColor="#1E90FF"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="25" />
+        </Frame>
+
+
+        <Frame CornerRadius="25"
+               BorderColor="#000080"
+               Padding="0"
+               WidthRequest="260"
+               HeightRequest="55"
+               HasShadow="False"
+               BackgroundColor="Transparent">
+            <Button x:Name="btnVerEmpleados"
+                    Text="Ver lista de Empleados"
+                    Clicked="btnVerEmpleados_Clicked"
+                    BackgroundColor="#1E90FF"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="25" />
+        </Frame>
+
+        <Button Text="Salir"
+                Clicked="btnSalir_Clicked"
+                BackgroundColor="#DC143C"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="14"
+                CornerRadius="20"
+                WidthRequest="100"
+                HeightRequest="45"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="20" />
+
+    </VerticalStackLayout>
+</ContentPage>

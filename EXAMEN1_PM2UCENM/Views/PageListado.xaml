@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:config="clr-namespace:EXAMEN1_PM2UCENM.Config"
+             x:Class="EXAMEN1_PM2UCENM.Views.PageListado"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#E6DAF3">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <config:Base64ToImage x:Key="Base64ToImageConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="15" Spacing="10">
+
+                <Label Text="Lista de Empleados"
+                       FontAttributes="Bold"
+                       FontSize="22"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+
+                
+                <CollectionView x:Name="listaEmpleados"
+                                SelectionMode="Single"
+                                SelectionChanged="listaEmpleados_SelectionChanged"
+                                ItemsLayout="VerticalList">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="12"
+                                   Padding="10"
+                                   Margin="5"
+                                   BackgroundColor="{AppThemeBinding Light='#F5F5FA', Dark='#2D2D2D'}"
+                                   BorderColor="{AppThemeBinding Light='#9370DB', Dark='#4B0082'}"
+                                   HasShadow="True">
+
+                                
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal" />
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="#D8BFD8" />
+                                                <Setter Property="BorderColor" Value="#8A2BE2" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <Grid ColumnSpacing="10" RowSpacing="5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                   
+                                    <Label Grid.Row="0" Grid.Column="0" Text="ID:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                                                            <Label Grid.Row="1" Grid.Column="0" Text="Nombres:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                                                            <Label Grid.Row="2" Grid.Column="0" Text="Apellidos:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                                                            <Label Grid.Row="3" Grid.Column="0" Text="Fecha Ingreso:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                                                            <Label Grid.Row="4" Grid.Column="0" Text="Puesto:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                                                            <Label Grid.Row="5" Grid.Column="0" Text="Teléfono:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                                                            <Label Grid.Row="6" Grid.Column="0" Text="Correo:" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+
+
+                                    
+                                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding Id}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+                                                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Nombres}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+                                                            <Label Grid.Row="2" Grid.Column="1" Text="{Binding Apellidos}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+                                                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding Fecha_Ingreso}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+                                                            <Label Grid.Row="4" Grid.Column="1" Text="{Binding Puesto}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+                                                            <Label Grid.Row="5" Grid.Column="1" Text="{Binding Telefono}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+                                                            <Label Grid.Row="6" Grid.Column="1" Text="{Binding Correo}"
+                                           TextColor="{AppThemeBinding Light='Navy', Dark='White'}" />
+
+
+
+                                   
+                                    <Image Grid.Row="0" Grid.RowSpan="7" Grid.Column="2"
+                                           Source="{Binding Foto, Converter={StaticResource Base64ToImageConverter}}"
+                                           WidthRequest="80"
+                                           HeightRequest="80"
+                                           Aspect="AspectFill"
+                                           VerticalOptions="Center"
+                                           Margin="5" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+
+        <Button Text="Modificar"
+                Clicked="btnModificar_Clicked"
+                BackgroundColor="#6A5ACD"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="20"
+                WidthRequest="120"
+                HeightRequest="50"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="20" />
+
+        <Button Text="Volver"
+                Clicked="btnVolver_Clicked"
+                BackgroundColor="#808080"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="20"
+                WidthRequest="120"
+                HeightRequest="50"
+                HorizontalOptions="Start"
+                VerticalOptions="End"
+                Margin="20" />
+
+    </Grid>
+</ContentPage>
